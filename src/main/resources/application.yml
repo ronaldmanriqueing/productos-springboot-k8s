@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: productos-api
+  datasource:
+    # Por defecto usa H2 en memoria; en Docker/Kubernetes se sobrescribe con PostgreSQL.
+    url: ${DB_URL:jdbc:h2:mem:productos;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
